@@ -1,0 +1,31 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="numpy" />
+          <option value="pandas" />
+          <option value="matplotlib" />
+          <option value="scipy" />
+          <option value="scikit-learn" />
+          <option value="xgboost" />
+          <option value="lightgbm" />
+          <option value="optuna" />
+          <option value="kneed" />
+          <option value="imbalanced-learn" />
+          <option value="seaborn" />
+          <option value="jupyterlab" />
+          <option value="notebook" />
+          <option value="ipykernel" />
+          <option value="ipywidgets" />
+          <option value="joblib" />
+          <option value="shap" />
+          <option value="openpyxl" />
+          <option value="pyarrow" />
+          <option value="findspark" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
