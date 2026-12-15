@@ -24,25 +24,14 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_model(n_estimators: int = 200, max_depth: int = 8, random_state: int = 42) -> Pipeline:
-    preprocessor = ColumnTransformer(
-        transformers=[
-            ("num", SimpleImputer(strategy="median"), NUM_COLS),
-            (
-                "cat",
-                Pipeline(
-                    steps=[
-                        ("imputer", SimpleImputer(strategy="most_frequent")),
-                        ("encoder", OneHotEncoder(handle_unknown="ignore")),
-                    ]
-                ),
-                CAT_COLS,
-            ),
-        ]
-    )
-    clf = RandomForestClassifier(
-        n_estimators=n_estimators,
-        max_depth=max_depth,
-        random_state=random_state,
-    )
-    return Pipeline(steps=[("prep", preprocessor), ("clf", clf)])
+def build_model(**params) -> Pipeline:
+    """Pipeline complet : le même objet fait le preprocessing à l'entraînement ET au serving."""
+    preprocessor = ColumnTransformer([
+        ("num", SimpleImputer(strategy="median"), NUM_COLS),
+        ("cat", Pipeline([
+            ("impute", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore")),
+        ]), CAT_COLS),
+    ])
+    clf = RandomForestClassifier(random_state=42, n_jobs=-1, **params)
+    return Pipeline([("prep", preprocessor), ("clf", clf)])
