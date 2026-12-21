@@ -1,2 +1,7 @@
 .idea/
 __pycache__/
+
+# MLflow local server & artifacts
+mlflow.db
+mlartifacts/
+mlruns/
