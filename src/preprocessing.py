@@ -18,8 +18,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
         if col == TARGET:
             continue
         if pd.api.types.is_numeric_dtype(df[col]):
-            pass
-            else:
+            df[col] = df[col].fillna(df[col].median())
+        else:
             df[col] = df[col].fillna("Other")
     return df
 
