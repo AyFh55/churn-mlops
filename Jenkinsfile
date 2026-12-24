@@ -9,6 +9,9 @@ pipeline {
         stage('Validate data') { steps { sh '. .venv/bin/activate && dvc pull data/raw.csv.dvc && python -m src.validate_data' } }
         stage('Train') { steps { sh '. .venv/bin/activate && python -m src.train' } }
         stage('Quality gate') { steps { sh '. .venv/bin/activate && python -m src.quality_gate' } }
+        stage('bonjour') { steps { sh '. .venv/bin/activate && python -m src.bonjour' } }
+
     }
     post { always { archiveArtifacts artifacts: 'metrics/*', allowEmptyArchive: true } }
+
 }
